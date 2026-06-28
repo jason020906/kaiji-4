@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Card Kaiji - Sans Firebase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <h1>E-Card</h1>
+      <p>Mode 2 joueurs sur 2 écrans, sans Firebase. Connexion par code à copier/coller.</p>
+    </section>
+
+    <section id="connect" class="panel">
+      <h2>Connexion</h2>
+      <div class="grid two">
+        <div class="box">
+          <h3>Joueur 1</h3>
+          <button id="hostBtn">Créer la partie</button>
+          <label>Code à envoyer au joueur 2</label>
+          <textarea id="offerBox" readonly placeholder="Le code apparaîtra ici..."></textarea>
+          <button id="copyOffer">Copier le code</button>
+          <label>Colle ici la réponse du joueur 2</label>
+          <textarea id="answerInput" placeholder="Réponse du joueur 2..."></textarea>
+          <button id="acceptAnswerBtn">Valider la réponse</button>
+        </div>
+
+        <div class="box">
+          <h3>Joueur 2</h3>
+          <label>Colle le code du joueur 1</label>
+          <textarea id="offerInput" placeholder="Code du joueur 1..."></textarea>
+          <button id="joinBtn">Rejoindre</button>
+          <label>Réponse à renvoyer au joueur 1</label>
+          <textarea id="answerBox" readonly placeholder="Ta réponse apparaîtra ici..."></textarea>
+          <button id="copyAnswer">Copier la réponse</button>
+        </div>
+      </div>
+      <p id="status" class="status">Pas connecté.</p>
+    </section>
+
+    <section id="game" class="panel hidden">
+      <div class="topbar">
+        <div>
+          <h2 id="roleTitle">Partie</h2>
+          <p id="roundInfo">Manche 1</p>
+        </div>
+        <button id="newRoundBtn">Nouvelle manche</button>
+      </div>
+
+      <div class="scoreboard">
+        <div>Joueur 1 : <b id="scoreHost">0</b></div>
+        <div>Joueur 2 : <b id="scoreGuest">0</b></div>
+      </div>
+
+      <div class="table">
+        <div class="played">
+          <h3>Adversaire</h3>
+          <div id="oppPlayed" class="card back">?</div>
+        </div>
+        <div class="result">
+          <h3 id="resultText">Choisis une carte</h3>
+          <p id="detailText">Les cartes seront révélées quand les 2 joueurs auront choisi.</p>
+        </div>
+        <div class="played">
+          <h3>Toi</h3>
+          <div id="myPlayed" class="card back">?</div>
+        </div>
+      </div>
+
+      <h3>Ta main</h3>
+      <div id="hand" class="hand"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
